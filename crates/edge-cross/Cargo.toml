@@ -1,0 +1,21 @@
+[package]
+name = "edge-cross"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "edge-cross"
+path = "src/main.rs"
+
+[dependencies]
+edge-core.workspace = true
+edge-ops.workspace = true
+edge-engine.workspace = true
+edge-backend-cpu.workspace = true
+edge-runtime.workspace = true
+

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Edge AI Runtime v0.9.0 — local AI inference without the heavyweight stack">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#111c33"/>
+      <stop offset="1" stop-color="#0c2a2a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fb950"/>
+      <stop offset="0.5" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#d2a8ff"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <g opacity="0.35" stroke="#58a6ff" stroke-width="1">
+    <path d="M0 240 L180 160 L360 215 L540 120 L720 190 L900 100 L1080 165 L1200 110" fill="none"/>
+    <path d="M0 265 L180 190 L360 240 L540 150 L720 215 L900 130 L1080 190 L1200 140" fill="none" opacity="0.5"/>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="56" y="54" width="14" height="104" rx="7" fill="url(#accent)"/>
+  </g>
+  <text x="94" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#f0f6fc">Edge AI Runtime</text>
+  <text x="96" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#9fb3c8">Local AI inference, without the heavyweight stack.</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">
+    <rect x="94" y="164" width="96" height="30" rx="15" fill="#1f6feb" opacity="0.9"/><text x="142" y="184" fill="#fff" text-anchor="middle">v0.9.0</text>
+    <rect x="200" y="164" width="82" height="30" rx="15" fill="#238636" opacity="0.9"/><text x="241" y="184" fill="#fff" text-anchor="middle">ABI 5</text>
+    <rect x="292" y="164" width="118" height="30" rx="15" fill="#6e40c9" opacity="0.9"/><text x="351" y="184" fill="#fff" text-anchor="middle">Apache-2.0</text>
+    <rect x="420" y="164" width="128" height="30" rx="15" fill="#9e6a03" opacity="0.95"/><text x="484" y="184" fill="#fff" text-anchor="middle">14 ONNX ops</text>
+    <rect x="558" y="164" width="136" height="30" rx="15" fill="#1b7c83" opacity="0.95"/><text x="626" y="184" fill="#fff" text-anchor="middle">CPU-first</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="94" y="242" font-size="17" fill="#c9d1d9">Created by <tspan font-weight="700" fill="#f0f6fc">Lei Meng</tspan></text>
+    <text x="294" y="242" font-size="17" fill="#58a6ff">evangel2022@163.com</text>
+    <text x="1144" y="242" font-size="14" fill="#8b949e" text-anchor="end">Rust API · C ABI · CLI · Windows / Linux</text>
+  </g>
+</svg>

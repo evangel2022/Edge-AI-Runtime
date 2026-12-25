@@ -1,0 +1,321 @@
+{
+  "generator": "scripts/generate_p1_models.py",
+  "models": {
+    "bench_add": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_elem_x.etnf",
+          "name": "x"
+        },
+        {
+          "file": "models/p1/p1_bench_elem_y.etnf",
+          "name": "y"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_add_z_expected.etnf",
+          "name": "z"
+        }
+      ],
+      "path": "models/p1/p1_bench_add.onnx"
+    },
+    "bench_matmul": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_matmul_a.etnf",
+          "name": "A"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_matmul_Y_expected.etnf",
+          "name": "Y"
+        }
+      ],
+      "path": "models/p1/p1_bench_matmul.onnx"
+    },
+    "bench_matmul_large": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_matmul_large_a.etnf",
+          "name": "A"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_matmul_large_Y_expected.etnf",
+          "name": "Y"
+        }
+      ],
+      "path": "models/p1/p1_bench_matmul_large.onnx"
+    },
+    "bench_medium_mlp": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_medium_mlp_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_medium_mlp_y_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/p1/p1_bench_medium_mlp.onnx"
+    },
+    "bench_mul": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_elem_x.etnf",
+          "name": "x"
+        },
+        {
+          "file": "models/p1/p1_bench_elem_y.etnf",
+          "name": "y"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_mul_z_expected.etnf",
+          "name": "z"
+        }
+      ],
+      "path": "models/p1/p1_bench_mul.onnx"
+    },
+    "bench_multi_op": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_multi_op_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_multi_op_y_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/p1/p1_bench_multi_op.onnx"
+    },
+    "bench_relu": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_elem_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_relu_y_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/p1/p1_bench_relu.onnx"
+    },
+    "bench_sigmoid": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_elem_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_sigmoid_y_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/p1/p1_bench_sigmoid.onnx"
+    },
+    "bench_softmax": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_softmax_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/bench_softmax_y_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/p1/p1_bench_softmax.onnx"
+    },
+    "concat": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_concat_a.etnf",
+          "name": "a"
+        },
+        {
+          "file": "models/p1/p1_concat_b.etnf",
+          "name": "b"
+        },
+        {
+          "file": "models/p1/p1_concat_c.etnf",
+          "name": "c"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/concat_joined_expected.etnf",
+          "name": "joined"
+        }
+      ],
+      "path": "models/p1/p1_concat.onnx"
+    },
+    "gemm_pool": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_images.etnf",
+          "name": "images"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/gemm_pool_pooled_expected.etnf",
+          "name": "pooled"
+        },
+        {
+          "file": "models/p1/gemm_pool_probs_expected.etnf",
+          "name": "probs"
+        }
+      ],
+      "path": "models/p1/p1_gemm_pool.onnx"
+    },
+    "gemm_transposed": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_gemm_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/gemm_transposed_y_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/p1/p1_gemm_transposed.onnx"
+    },
+    "reduce_mean_attr": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_reduce_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/reduce_mean_attr_y_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/p1/p1_reduce_mean_attr.onnx"
+    },
+    "reduce_mean_input": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_reduce_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 18,
+      "outputs": [
+        {
+          "file": "models/p1/reduce_mean_input_y_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/p1/p1_reduce_mean_input.onnx"
+    },
+    "reshape_transpose": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_reshape_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/reshape_transpose_transposed_expected.etnf",
+          "name": "transposed"
+        },
+        {
+          "file": "models/p1/reshape_transpose_reshaped_expected.etnf",
+          "name": "reshaped"
+        },
+        {
+          "file": "models/p1/reshape_transpose_flat_expected.etnf",
+          "name": "flat"
+        }
+      ],
+      "path": "models/p1/p1_reshape_transpose.onnx"
+    },
+    "sensor_classifier": {
+      "inputs": [
+        {
+          "file": "models/p1/p1_bench_sensor_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/p1/sensor_classifier_probs_expected.etnf",
+          "name": "probs"
+        }
+      ],
+      "path": "models/p1/p1_sensor_classifier.onnx"
+    }
+  },
+  "sensor_classifier": {
+    "distribution": "each class normal(center_c, 0.65^2); centers random normal(0, 1.8^2)",
+    "epochs": 650,
+    "note": "Not a real-world dataset; intended as an application-shaped trained classifier fixture.",
+    "samples_test": 384,
+    "samples_train": 1536,
+    "seed": 20261226,
+    "test_accuracy": 1.0,
+    "train_accuracy": 1.0,
+    "training": "fully synthetic 3-class 16-feature Gaussian sensor patches; deterministic NumPy Adam"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0"
+  }
+}

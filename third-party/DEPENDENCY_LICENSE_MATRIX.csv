@@ -1,0 +1,23 @@
+dependency_name,version,source,license_spdx,notice_required,source_offer_required,distribution_obligations,risk,notes
+Edge AI Runtime,0.9.0,https://github.com/evangel2022/Edge-AI-Runtime,Apache-2.0,NO,NO,include LICENSE/NOTICE/SPDX; state changes if modified; no trademark grant,PASS,Apache-2.0; Copyright 2026 Lei Meng; author Lei Meng <evangel2022@163.com>
+13 workspace crates,0.9.0,local workspace (Cargo.lock only workspace packages),Apache-2.0,NO,NO,same as project license; no third-party Rust crates,PASS,project-owned code; SPDX headers added in final tree
+Rust standard library / compiler_builtins,1.100.0,https://static.rust-lang.org/dist/,MIT OR Apache-2.0,CHECK UPSTREAM,NO,preserve copyright/license notices; Rust COPYRIGHT/MIT/Apache texts included,REVIEW,texts in third-party/licenses; legal confirmation recommended
+libunwind (Rust toolchain bundle),1.100.0 bundle,Rust/LLVM toolchain,MIT OR Apache-2.0 WITH LLVM-exception,NO,NO,preserve license/exception notice; LLVM exception text included,REVIEW,exact upstream wording/version confirmation recommended
+musl libc,1.2.x (Alpine 3.25.1 toolchain),https://musl.libc.org/,MIT,NO,NO,retain MIT notice in musl static artifacts/staticlib; text included,PASS,no redistribution prohibition identified
+glibc,2.39+ (Ubuntu/Debian system),https://www.gnu.org/software/libc/,LGPL-2.1-or-later,YES,YES (LGPL source-offer for library),glibc variants dynamically link libc.so.6; glibc not bundled; LGPL + Ubuntu copyright text included; provide source-availability statement when redistributing,REVIEW,legal confirmation of LGPL/source-offer wording recommended
+libgcc_s,GCC 14.2 (system),https://gcc.gnu.org/,GPL-3.0-or-later WITH GCC-exception-3.1,YES,NO,dynamic NEEDED for glibc variants; not bundled; GCC exception text included,REVIEW,legal confirmation recommended
+libstdc++,GCC 14.2 (system),https://gcc.gnu.org/,GPL-3.0-or-later WITH GCC-exception-3.1,YES,NO,C++ validation consumer only; not bundled,PASS,not redistributed
+VCRUNTIME140 / UCRT,Windows target supplied,Microsoft,LicenseRef-Microsoft-VC-Runtime / Windows System,YES,NO,not bundled; target must provide compatible VC++ Redistributable/UCRT; Microsoft notice included; review redistribution terms,REVIEW,legal review of Microsoft terms recommended
+Windows system DLLs,Windows host,Microsoft,LicenseRef-Microsoft-Windows-System,NO,NO,OS components; not redistributed,PASS,not redistributed
+C11 kernels / models / tests / examples,0.9.0,project workspace (project-authored fixtures),Apache-2.0,NO,NO,covered by project license; test models are project fixtures,PASS,no third-party assets identified
+Python test/reference stack — flatbuffers,26.12.11,PyPI,Apache-2.0,CHECK UPSTREAM,NO,dev/test only; not shipped; verify upstream notice if test env distributed,PASS,not in runtime packages
+Python test/reference stack — ml_dtypes,0.7.0,PyPI,UNKNOWN/REVIEW,CHECK UPSTREAM,NO,dev/test only; not shipped; upstream metadata incomplete,REVIEW,not in runtime packages; verify if redistributing dev env
+Python test/reference stack — numpy,2.5.5,PyPI,BSD-3-Clause (upstream; verify),CHECK UPSTREAM,NO,dev/test only; not shipped; verify upstream metadata,REVIEW,not in runtime packages
+Python test/reference stack — onnx,1.24.0,PyPI,Apache-2.0 (upstream; verify),CHECK UPSTREAM,NO,dev/test only; not shipped,REVIEW,not in runtime packages
+Python test/reference stack — onnxruntime,1.32.0,PyPI,MIT,CHECK UPSTREAM,NO,dev/test only; not shipped,PASS,not in runtime packages
+Python test/reference stack — packaging,26.4,PyPI,UNKNOWN/REVIEW,CHECK UPSTREAM,NO,dev/test only; not shipped; upstream metadata incomplete,REVIEW,not in runtime packages
+Python test/reference stack — protobuf,7.37.1,PyPI,BSD-3-Clause,CHECK UPSTREAM,NO,dev/test only; not shipped,PASS,not in runtime packages
+MSVC BuildTools / Windows SDK,build environment,Microsoft,Microsoft terms,NO,NO,build-only; not shipped,PASS,not distributed
+LLVM / Clang / LLD,22.1.3,https://llvm.org/,Apache-2.0 WITH LLVM-exception,NO,NO,build/link tool only; not shipped,PASS,not distributed
+QEMU,5.1.92,qemu.weilnetz.de,GPL-2.0-only,NO,NO,validation tool only; not shipped,PASS,not distributed
+Valgrind / Miri / Go-actionlint / Rust nightly,validation tooling,upstream,GPL-2.0 / MIT-Apache-2.0 / MIT / MIT-Apache-2.0,NO,NO,validation tools only; not shipped,PASS,not distributed

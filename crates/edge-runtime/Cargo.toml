@@ -1,0 +1,18 @@
+[package]
+name = "edge-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description.workspace = true
+repository.workspace = true
+
+[dependencies]
+edge-core.workspace = true
+edge-graph.workspace = true
+edge-ops.workspace = true
+edge-engine.workspace = true
+edge-backend-cpu.workspace = true
+edge-onnx.workspace = true
+

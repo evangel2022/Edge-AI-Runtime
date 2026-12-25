@@ -1,0 +1,13 @@
+Edge AI Runtime v0.9.0 — LICENSE STATUS
+
+PROJECT LICENSE: Apache License, Version 2.0 (Apache-2.0).
+Copyright 2026 Lei Meng.
+The full license text is in the LICENSE file at the root of this distribution.
+
+Project-owned source code carries SPDX-License-Identifier: Apache-2.0 notices.
+Third-party components remain under their own licenses and copyright notices;
+see NOTICE, third-party/THIRD_PARTY_NOTICES.md and third-party/licenses/.
+
+Author: Lei Meng
+Contact: evangel2022@163.com
+Repository: https://github.com/evangel2022/Edge-AI-Runtime

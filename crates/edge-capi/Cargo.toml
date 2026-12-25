@@ -1,0 +1,17 @@
+[package]
+name = "edge-capi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description.workspace = true
+repository.workspace = true
+
+[lib]
+name = "edge_runtime_c"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+edge-runtime.workspace = true
+

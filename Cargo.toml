@@ -1,0 +1,46 @@
+[workspace]
+members = [
+    "crates/edge-core",
+    "crates/edge-graph",
+    "crates/edge-ops",
+    "crates/edge-engine",
+    "crates/edge-backend-cpu",
+    "crates/edge-onnx",
+    "crates/edge-runtime",
+    "crates/edge-capi",
+    "crates/edge-cli",
+    "crates/edge-bench",
+    "crates/edge-fuzz",
+    "crates/edge-cross",
+    "crates/edge-alloc-probe",
+]
+exclude = [".cache/tmp", ".cache/miri-sysroot"]
+resolver = "3"
+
+[workspace.package]
+version = "0.9.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Lei Meng"]
+license = "Apache-2.0"
+description = "A self-contained, simulation-first edge AI inference runtime"
+repository = "https://github.com/evangel2022/Edge-AI-Runtime"
+
+[workspace.dependencies]
+edge-core = { path = "crates/edge-core", version = "0.9.0" }
+edge-graph = { path = "crates/edge-graph", version = "0.9.0" }
+edge-ops = { path = "crates/edge-ops", version = "0.9.0" }
+edge-engine = { path = "crates/edge-engine", version = "0.9.0" }
+edge-backend-cpu = { path = "crates/edge-backend-cpu", version = "0.9.0" }
+edge-onnx = { path = "crates/edge-onnx", version = "0.9.0" }
+edge-runtime = { path = "crates/edge-runtime", version = "0.9.0" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = 1
+strip = "none"
+
+[profile.bench]
+inherits = "release"

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-label="C API integration with Edge AI Runtime ABI 5">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#58a6ff"/></marker>
+    <style>
+      .h { font-family:'Segoe UI',Arial,sans-serif; font-weight:700; fill:#f0f6fc; font-size:16px; }
+      .b { font-family:'Segoe UI',Arial,sans-serif; fill:#c9d1d9; font-size:12.5px; }
+      .s { font-family:'Segoe UI',Arial,sans-serif; fill:#9fb3c8; font-size:12px; }
+      .box { rx: 11; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#0b1220"/>
+  <text x="36" y="44" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#f0f6fc">C API integration — one small, lifecycle-safe ABI</text>
+  <text x="36" y="67" class="s" font-size="13">Integrate local inference into C/C++ applications with a header, a shared/static library and explicit error/ownership rules.</text>
+
+  <!-- left app -->
+  <rect x="36" y="96" width="300" height="250" class="box" fill="#12233d" stroke="#2f81f7"/>
+  <text x="56" y="126" class="h">Your C / C++ application</text>
+  <text x="56" y="150" class="b">• Native UI, game, tool, service or edge agent</text>
+  <text x="56" y="172" class="b">• C11 / C++17 (or dlopen / LoadLibrary)</text>
+  <text x="56" y="194" class="b">• Link import lib or staticlib</text>
+  <text x="56" y="216" class="b">• Include only edge_runtime.h</text>
+  <rect x="56" y="238" width="260" height="88" rx="8" fill="#1b3a5c"/>
+  <text x="70" y="260" class="s">Build (Windows MSVC)</text>
+  <text x="70" y="280" font-family="Consolas,monospace" font-size="12" fill="#e6edf3">cl /W4 /Iinclude app.c \</text>
+  <text x="70" y="298" font-family="Consolas,monospace" font-size="12" fill="#e6edf3">   edge_runtime_c.dll.lib</text>
+  <text x="70" y="316" class="s">Linux: cc app.c -L&lt;lib&gt; -ledge_runtime_c</text>
+
+  <path d="M336 220 L392 220" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- ABI -->
+  <rect x="398" y="96" width="394" height="250" class="box" fill="#102a2a" stroke="#2ea043"/>
+  <text x="418" y="126" class="h">C ABI 5 boundary</text>
+  <text x="418" y="150" class="b">include/edge_runtime.h · EDGE_ABI_VERSION 5</text>
+  <text x="418" y="172" class="b">36 exported functions · SONAME libedge_runtime_c.so.5</text>
+  <text x="418" y="194" class="b">Windows: edge_runtime_c.dll (36 exports)</text>
+  <text x="418" y="216" class="b">Legacy ABI 4 (35): .so.4 / legacy/abi4/windows</text>
+  <rect x="418" y="234" width="354" height="94" rx="8" fill="#173f35"/>
+  <text x="432" y="255" class="s">Calls you write</text>
+  <text x="432" y="274" font-family="Consolas,monospace" font-size="11.5" fill="#e6edf3">rt = edge_runtime_new(&amp;err)</text>
+  <text x="432" y="290" font-family="Consolas,monospace" font-size="11.5" fill="#e6edf3">model = edge_runtime_load_onnx_file(rt, path, &amp;err)</text>
+  <text x="432" y="306" font-family="Consolas,monospace" font-size="11.5" fill="#e6edf3">sess = edge_session_new_ex(rt, model, threads, 0, 0, &amp;err)</text>
+  <text x="432" y="322" font-family="Consolas,monospace" font-size="11.5" fill="#e6edf3">run  = edge_session_run(sess, &amp;err)</text>
+
+  <path d="M792 220 L848 220" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- Runtime -->
+  <rect x="854" y="96" width="310" height="250" class="box" fill="#2a2145" stroke="#a371f7"/>
+  <text x="874" y="126" class="h">Runtime core</text>
+  <text x="874" y="150" class="b">edge-runtime · edge-engine · edge-graph</text>
+  <text x="874" y="172" class="b">edge-ops · edge-backend-cpu · edge-onnx</text>
+  <text x="874" y="194" class="b">CPU kernels (AVX2+FMA / NEON / scalar)</text>
+  <rect x="874" y="212" width="270" height="116" rx="8" fill="#3a2b5c"/>
+  <text x="888" y="234" class="s">Handle registry (ABI 5)</text>
+  <text x="888" y="255" class="b">opaque tokens, type-checked,</text>
+  <text x="888" y="273" class="b">idempotent free, stale/forged</text>
+  <text x="888" y="291" class="b">rejected deterministically,</text>
+  <text x="888" y="309" class="b">live count for leak checks</text>
+
+  <!-- lifecycle rules -->
+  <rect x="36" y="372" width="1128" height="142" class="box" fill="#1d2b1a" stroke="#d29922"/>
+  <text x="56" y="400" class="h">Rules that keep native integration safe</text>
+  <text x="56" y="424" class="b">1. Handles are tokens, not pointers — never dereference, cast or fabricate them. 2. Free functions are idempotent on NULL/stale/double-free handles. 3. Wrong-type/stale/forged use fails deterministically.</text>
+  <text x="56" y="446" class="b">4. Same-session concurrent calls return a deterministic busy error; independent sessions run concurrently. 5. edge_session_free waits for an in-flight call on that session; runtime/model may be freed first.</text>
+  <text x="56" y="468" class="b">6. Result/error buffers are borrowed until their owner is freed. 7. edge_error_free(err) releases error objects; edge_live_handle_count() checks leaks. 8. Legacy ABI 4 is raw-pointer/unsafe — use ABI 5.</text>
+  <text x="56" y="494" class="s">Examples: examples/c_abi_consumer.c · c_abi_lifecycle_consumer.c · cpp_abi_consumer_win.cpp (Windows) · cpp_abi_consumer.cpp / c_abi_dlopen_consumer.c (Linux).</text>
+
+  <rect x="36" y="534" width="1128" height="78" class="box" fill="#12233d" stroke="#58a6ff"/>
+  <text x="56" y="560" class="h">What ships in the package</text>
+  <text x="56" y="582" class="b">include/edge_runtime.h · lib/libedge_runtime_c.so.5 (+ .so alias, .a) or edge_runtime_c.dll/.dll.lib/.lib · examples/ · manifests/c_abi_exports.txt (36) · licenses/ · SBOM · install/uninstall scripts.</text>
+  <text x="56" y="600" class="s">Legacy: lib/libedge_runtime_c.so.4 (35) or legacy/abi4/windows/edge_runtime_c.dll (35).</text>
+
+  <text x="36" y="646" class="s" font-size="13">Trusted models and trusted in-process callers only. Do not expose handles across trust boundaries; no GPU/NPU; not full ONNX. See docs/C_API_QUICKSTART.md and docs/KNOWN_LIMITATIONS.md.</text>
+  <text x="1164" y="668" class="s" font-size="12" text-anchor="end">Edge AI Runtime v0.9.0 · Created by Lei Meng · evangel2022@163.com</text>
+</svg>

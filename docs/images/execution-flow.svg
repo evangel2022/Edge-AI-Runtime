@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Edge AI Runtime internal execution flow">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#58a6ff"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff7b72"/></marker>
+    <style>
+      .h { font-family:'Segoe UI',Arial,sans-serif; font-weight:700; fill:#f0f6fc; font-size:16px; }
+      .b { font-family:'Segoe UI',Arial,sans-serif; fill:#c9d1d9; font-size:12.5px; }
+      .s { font-family:'Segoe UI',Arial,sans-serif; fill:#9fb3c8; font-size:12px; }
+      .box { rx: 11; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#0b1220"/>
+  <text x="36" y="44" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#f0f6fc">Runtime execution flow — from ONNX file to result</text>
+  <text x="36" y="67" class="s" font-size="13">Actual v0.9.0 behavior: strict static-shape import, deterministic plan/order, optional MatMul thread pool, borrowed outputs, token-checked lifecycle.</text>
+
+  <!-- Row 1 -->
+  <rect x="36" y="92" width="245" height="86" class="box" fill="#162032" stroke="#2f81f7"/>
+  <text x="54" y="122" class="h">1 · Load ONNX</text><text x="54" y="144" class="b">edge_runtime_load_onnx_file / _bytes</text><text x="54" y="163" class="s">F32/I32/I64/U8 · IR 4–14 · opset 13–28 (subset)</text>
+  <path d="M281 135 L331 135" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="336" y="92" width="245" height="86" class="box" fill="#162032" stroke="#a371f7"/>
+  <text x="354" y="122" class="h">2 · Parse &amp; validate</text><text x="354" y="144" class="b">edge-onnx (strict) → Graph IR</text><text x="354" y="163" class="s">Unsupported ops/features → explicit error</text>
+  <path d="M581 135 L631 135" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="636" y="92" width="245" height="86" class="box" fill="#162032" stroke="#a371f7"/>
+  <text x="654" y="122" class="h">3 · Plan &amp; validate order</text><text x="654" y="144" class="b">Topological node order + workspace plan</text><text x="654" y="163" class="s">Read-only model shared across sessions</text>
+  <path d="M881 135 L931 135" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="936" y="92" width="228" height="86" class="box" fill="#1d2b1a" stroke="#d29922"/>
+  <text x="954" y="122" class="h">4 · Create session</text><text x="954" y="144" class="b">threads 1..256 · workspace limit</text><text x="954" y="163" class="s">SIMD auto/scalar · independent sessions</text>
+
+  <!-- Row 2 -->
+  <path d="M1050 178 L1050 216 L304 216 L304 246" stroke="#58a6ff" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="36" y="250" width="536" height="176" class="box" fill="#162032" stroke="#2ea043"/>
+  <text x="56" y="280" class="h">5 · Set inputs → run (single-session serialized)</text>
+  <text x="56" y="302" class="b">edge_session_set_input(name, dtype, shape, data) → edge_session_run()</text>
+  <text x="56" y="324" class="b">Same-session concurrent calls are rejected deterministically: EXECUTION_ERROR "session is busy".</text>
+  <text x="56" y="346" class="b">Independent sessions may run concurrently; each session owns its runtime state.</text>
+  <rect x="56" y="360" width="496" height="50" rx="8" fill="#173f35"/>
+  <text x="70" y="380" class="h" font-size="14">Execution order (tiny_mlp fixture)</text>
+  <text x="70" y="399" class="b">MatMul → Add → ReLU → MatMul → Add → Softmax  (6 nodes)</text>
+
+  <path d="M572 338 L620 338" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="626" y="250" width="272" height="176" class="box" fill="#2a2145" stroke="#a371f7"/>
+  <text x="644" y="280" class="h">Kernel dispatch</text>
+  <text x="644" y="303" class="b">• Add / Mul / ReLU / Softmax / …</text>
+  <text x="644" y="325" class="b">• MatMul: large 2-D F32 may use</text><text x="656" y="343" class="b">thread pool; SIMD fast path or scalar</text>
+  <text x="644" y="366" class="b">• x86-64: AVX2+FMA (MatMul)</text>
+  <text x="644" y="386" class="b">• ARM64: NEON Add/Mul/ReLU</text>
+  <text x="644" y="406" class="b">• RISC-V: scalar only (no RVV)</text>
+
+  <path d="M898 338 L946 338" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="952" y="250" width="212" height="176" class="box" fill="#102a2a" stroke="#2ea043"/>
+  <text x="970" y="280" class="h">Result</text>
+  <text x="970" y="303" class="b">EdgeResult* token</text>
+  <text x="970" y="325" class="b">output_count / name /</text><text x="982" y="343" class="b">output_f32/i32/i64/u8</text>
+  <text x="970" y="366" class="b">Buffers borrowed from</text><text x="982" y="384" class="b">result (valid until free)</text>
+  <text x="970" y="406" class="b">edge_result_free()</text>
+
+  <!-- Row 3 lifecycle -->
+  <rect x="36" y="458" width="1128" height="132" class="box" fill="#12233d" stroke="#58a6ff"/>
+  <text x="56" y="488" class="h">Lifecycle (ABI 5 opaque registered handles)</text>
+  <text x="56" y="512" class="b">Runtime / Model / Session / Result / Error are tokens — never dereference or fabricate. Registry rejects stale, forged, unknown and wrong-type tokens deterministically (NULL / -1 / 0 or INVALID_ARGUMENT).</text>
+  <text x="56" y="536" class="b">Free functions are idempotent (NULL/stale/double-free safe). <tspan fill="#ffa657">edge_session_free</tspan> removes the handle immediately and waits for an in-flight same-session call; runtime/model may be freed before sessions finish.</text>
+  <text x="56" y="560" class="b">Error objects: inspect edge_error_code()/edge_error_message(); free with edge_error_free(). edge_live_handle_count() supports leak checks. Errors take the red path below;</text>
+  <text x="56" y="580" class="b">they never silently drop unsupported ONNX features or corrupt a live handle.</text>
+  <path d="M1170 524 L1160 524" stroke="#ff7b72" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="1150" y="498" class="s" text-anchor="end" fill="#ff7b72">error path</text>
+
+  <text x="36" y="628" class="s" font-size="13">Not shown / not implemented: GPU/NPU, dynamic shapes, quantization, control flow, multi-tenant isolation, or hostile-model sandboxing. Trusted models and trusted in-process callers only.</text>
+  <text x="36" y="654" class="s" font-size="13">This diagram describes implemented v0.9.0 behavior; detailed contracts are in include/edge_runtime.h and docs/C_API_QUICKSTART.md.</text>
+  <text x="1164" y="690" class="s" font-size="12" text-anchor="end">Edge AI Runtime v0.9.0 · Created by Lei Meng · evangel2022@163.com</text>
+</svg>

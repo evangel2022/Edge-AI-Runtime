@@ -1,0 +1,172 @@
+{
+  "generator": "scripts/generate_models.py",
+  "models": {
+    "constant_branch": {
+      "inputs": [
+        {
+          "file": "models/const_x.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/const_out_expected.etnf",
+          "name": "out"
+        },
+        {
+          "file": "models/const_label_expected.etnf",
+          "name": "label"
+        }
+      ],
+      "path": "models/constant_branch.onnx"
+    },
+    "i64_identity": {
+      "inputs": [
+        {
+          "file": "models/i64_input.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/i64_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/i64_identity.onnx"
+    },
+    "integers": {
+      "inputs": [
+        {
+          "file": "models/ints_x.etnf",
+          "name": "x"
+        },
+        {
+          "file": "models/ints_y.etnf",
+          "name": "y"
+        },
+        {
+          "file": "models/ints_flags.etnf",
+          "name": "flags"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/ints_out_i32_expected.etnf",
+          "name": "out_i32"
+        },
+        {
+          "file": "models/ints_out_u8_expected.etnf",
+          "name": "out_u8"
+        }
+      ],
+      "path": "models/integers.onnx"
+    },
+    "ops_showcase": {
+      "inputs": [
+        {
+          "file": "models/ops_a.etnf",
+          "name": "a"
+        },
+        {
+          "file": "models/ops_b.etnf",
+          "name": "b"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/ops_copied_expected.etnf",
+          "name": "copied"
+        },
+        {
+          "file": "models/ops_probs_expected.etnf",
+          "name": "probs"
+        }
+      ],
+      "path": "models/ops_showcase.onnx"
+    },
+    "opset13_identity": {
+      "inputs": [
+        {
+          "file": "models/opset13_input.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 13,
+      "outputs": [
+        {
+          "file": "models/opset13_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/opset13_identity.onnx"
+    },
+    "tiny_mlp": {
+      "inputs": [
+        {
+          "file": "models/tiny_mlp_input.etnf",
+          "name": "x"
+        },
+        {
+          "file": "models/tiny_mlp_input_b.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 10,
+      "opset": 17,
+      "outputs": [
+        {
+          "file": "models/tiny_mlp_expected.etnf",
+          "name": "y"
+        },
+        {
+          "file": "models/tiny_mlp_expected_b.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/tiny_mlp.onnx"
+    },
+    "tiny_mlp_v28": {
+      "inputs": [
+        {
+          "file": "models/tiny_mlp_input.etnf",
+          "name": "x"
+        }
+      ],
+      "ir_version": 14,
+      "opset": 28,
+      "outputs": [
+        {
+          "file": "models/tiny_mlp_v28_expected.etnf",
+          "name": "y"
+        }
+      ],
+      "path": "models/tiny_mlp_v28.onnx"
+    }
+  },
+  "negative": {
+    "dynamic_shape": "dynamic dimension 'batch' must be rejected",
+    "external_data": "external_data is outside the supported subset",
+    "malformed_bad_wire": "unknown protobuf wire type must produce format error",
+    "malformed_truncated": "malformed/truncated protobuf must produce format error",
+    "unsupported_abs": "unsupported ONNX operator 'Abs'",
+    "unsupported_f64": "ONNX FLOAT64 (double) is not a P0 dtype",
+    "unsupported_opset12": "opset 12 is below the supported minimum 13"
+  },
+  "python": {
+    "numpy": "2.5.5",
+    "onnx": "1.24.0",
+    "onnx_default_opset": 29,
+    "onnx_ir_version": 14,
+    "onnxruntime": "1.32.0"
+  }
+}

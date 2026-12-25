@@ -1,0 +1,9 @@
+# Python tooling and reference stack for Edge AI Runtime P0 (validated on CPython 3.14.4)
+flatbuffers==26.12.11
+ml_dtypes==0.7.0
+numpy==2.5.5
+onnx==1.24.0
+onnxruntime==1.32.0
+packaging==26.4
+protobuf==7.37.1
+

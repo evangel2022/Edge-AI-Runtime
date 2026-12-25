@@ -1,0 +1,22 @@
+Edge AI Runtime v0.9.0
+Copyright 2026 Lei Meng
+
+This product is licensed under the Apache License, Version 2.0 (the "License").
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. For the specific language
+governing permissions and limitations under the License, see the LICENSE file.
+
+Author: Lei Meng
+Contact: evangel2022@163.com
+Repository: https://github.com/evangel2022/Edge-AI-Runtime
+
+Third-party components included in or required by the distributed binaries are
+listed in third-party/THIRD_PARTY_NOTICES.md and third-party/DEPENDENCY_LICENSE_MATRIX.csv.
+Their license and copyright texts are provided in third-party/licenses/.
+Third-party components are not licensed under Apache-2.0 by this project; they
+remain under their respective licenses and copyright notices.

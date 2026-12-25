@@ -1,0 +1,14 @@
+/target/
+/.venv/
+/.cache/
+/.pytest_cache/
+**/__pycache__/
+*.pyc
+*.pdb
+*.ilk
+*.obj
+*.exp
+*.lib
+*.dll
+*.exe
+*.out

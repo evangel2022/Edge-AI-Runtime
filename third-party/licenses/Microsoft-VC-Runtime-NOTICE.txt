@@ -1,0 +1,10 @@
+Microsoft Visual C++ Runtime / Universal C Runtime — NOTICE
+
+VCRUNTIME140.dll, msvcp140.dll and the Universal C Runtime (UCRT) API sets are
+proprietary Microsoft components. They are NOT bundled in this distribution.
+Windows executables built with the MSVC toolchain import VCRUNTIME140.dll and
+UCRT; target machines must have a compatible Microsoft Visual C++ Redistributable
+and Windows UCRT. Redistribution of Microsoft runtime files (if desired) is
+governed by Microsoft's Visual Studio / Visual C++ Redistributable terms; review
+those terms and Microsoft's current redistribution list before distributing.
+This file is an engineering notice, not a Microsoft license or legal advice.
